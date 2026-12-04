@@ -1,0 +1,70 @@
+<UserControl x:Class="Qlock.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Dashboard" FontSize="26" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextBrush}" Margin="0,0,0,14" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,8,8">
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock x:Name="TimeText" Text="00:00" FontSize="64" FontWeight="Light"
+                                   Foreground="{DynamicResource TextBrush}" />
+                        <StackPanel VerticalAlignment="Bottom" Margin="8,0,0,10">
+                            <TextBlock x:Name="AmPm" Text="AM" FontSize="16" Foreground="{DynamicResource AccentBrush}" />
+                            <TextBlock x:Name="SecondsText" Text="00" FontSize="14" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock x:Name="DateText" HorizontalAlignment="Center" Margin="0,6,0,0"
+                               FontSize="14" Foreground="{DynamicResource TextMutedBrush}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,8">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="WEATHER" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="WeatherTemp" Text="—" FontSize="52" FontWeight="Light"
+                               Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="WeatherDesc" Text="Istanbul" FontSize="14"
+                               Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Margin="0,8,8,0">
+                <StackPanel>
+                    <TextBlock x:Name="MonthText" FontSize="14" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                    <UniformGrid x:Name="CalendarGrid" Columns="7" Rows="7" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="8,8,0,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="TIME ZONE" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextMutedBrush}" />
+                    <TextBlock x:Name="TzText" FontSize="17" Foreground="{DynamicResource TextBrush}"
+                               Margin="0,6,0,0" TextWrapping="Wrap" />
+                    <TextBlock x:Name="TzOffset" FontSize="14" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                    <TextBlock x:Name="DayNightText" FontSize="14" Foreground="{DynamicResource AccentBrush}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,32 @@
+<UserControl x:Class="Qlock.Views.FlipClockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Qlock.Controls">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <TextBlock Text="FLIP" FontSize="15" FontWeight="Bold"
+                           Foreground="{DynamicResource AccentBrush}" />
+                <TextBlock Text=" CLOCK" FontSize="15" FontWeight="Bold"
+                           Foreground="{DynamicResource TextMutedBrush}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <controls:FlipDigit x:Name="H1" Width="104" Height="148" Margin="4" />
+                <controls:FlipDigit x:Name="H2" Width="104" Height="148" Margin="4" />
+                <TextBlock Text=":" FontSize="72" Foreground="{DynamicResource AccentBrush}"
+                           VerticalAlignment="Center" Margin="2,0" />
+                <controls:FlipDigit x:Name="M1" Width="104" Height="148" Margin="4" />
+                <controls:FlipDigit x:Name="M2" Width="104" Height="148" Margin="4" />
+                <TextBlock Text=":" FontSize="72" Foreground="{DynamicResource AccentBrush}"
+                           VerticalAlignment="Center" Margin="2,0" />
+                <controls:FlipDigit x:Name="S1" Width="70" Height="100" Margin="4" VerticalAlignment="Center" />
+                <controls:FlipDigit x:Name="S2" Width="70" Height="100" Margin="4" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <TextBlock x:Name="DateText" HorizontalAlignment="Center" Margin="0,26,0,0"
+                       FontSize="18" Foreground="{DynamicResource TextMutedBrush}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

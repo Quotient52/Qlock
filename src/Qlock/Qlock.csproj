@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe hides the console window entirely. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Qlock</RootNamespace>
+    <AssemblyName>Qlock</AssemblyName>
+
+    <!-- Compile the custom icon into the .exe and use it everywhere. -->
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+
+    <Product>Qlock</Product>
+    <Description>A modern, luxurious, animated desktop clock for Windows.</Description>
+    <Authors>Quotient</Authors>
+    <Company>Quotient</Company>
+    <Copyright>© 2026 Quotient</Copyright>
+    <RepositoryUrl>https://github.com/Quotient52/Qlock</RepositoryUrl>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyTitle>Qlock</AssemblyTitle>
+    <NeutralLanguage>en</NeutralLanguage>
+    <Platforms>AnyCPU</Platforms>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Make the icon available to WPF via pack://application:,,,/Assets/icon.ico -->
+    <Resource Include="Assets\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WPF and WinForms both define ambiguous names (Application, UserControl,
+         FontFamily). Drop the WinForms/Drawing implicit global usings; the tray
+         service references them through explicit using directives instead. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>

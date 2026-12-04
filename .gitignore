@@ -1,0 +1,29 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+artifacts/
+publish/
+dist/
+*.nupkg
+*.snupkg
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.resharper*
+*.dotSettings
+
+# Logs / temp
+*.log
+*.err
+*.tmp
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
